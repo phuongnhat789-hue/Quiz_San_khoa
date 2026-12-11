@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Luyện đề lâm sàng</title>
+<style>
+:root{--bg:#f5f6f8;--p:#fff;--t:#1f2430;--m:#6b7285;--l:#e1e4eb;--a:#2f6fed;--ok:#138a4b;--okb:#e7f6ed;--no:#c93232;--nob:#fcebeb;--w:#8a5a00;--wb:#fff4d6}
+@media(prefers-color-scheme:dark){:root{--bg:#12151c;--p:#1b1f2a;--t:#e6e8ee;--m:#9aa2b5;--l:#2d3342;--a:#6a97ff;--ok:#4ac684;--okb:#153025;--no:#f27a76;--nob:#391b1b;--w:#f2c35c;--wb:#342a12}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:15px/1.6 system-ui,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:1080px;margin:auto;padding:20px}h1{font-size:1.3rem;margin:0}h2{font-size:1.05rem;margin:0 0 8px}
+header{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:18px}header h1{margin-right:auto}
+button,.file{font:inherit;color:var(--t);background:var(--p);border:1px solid var(--l);border-radius:8px;padding:7px 13px;cursor:pointer}
+button:hover,.file:hover{border-color:var(--a)}button.pri{background:var(--a);border-color:var(--a);color:#fff}button:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.card{background:var(--p);border:1px solid var(--l);border-radius:12px;padding:18px;margin-bottom:14px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}.grid .card{margin:0}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.muted{color:var(--m);font-size:.87rem}
+input[type=text],textarea{font:inherit;width:100%;background:var(--bg);color:var(--t);border:1px solid var(--l);border-radius:8px;padding:8px}
+textarea{min-height:150px}#drop{border:2px dashed var(--l);border-radius:12px;padding:20px;text-align:center}#drop.over{border-color:var(--a)}
+.quiz{display:grid;grid-template-columns:1fr 220px;gap:14px;align-items:start}@media(max-width:800px){.quiz{grid-template-columns:1fr}}
+.stem{white-space:pre-wrap}.opt{display:flex;gap:10px;width:100%;text-align:left;margin-top:8px}.opt:disabled{opacity:1;color:var(--t)}
+.opt.right{background:var(--okb);border-color:var(--ok)}.opt.wrong{background:var(--nob);border-color:var(--no)}
+.map{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.map button{padding:5px 0}.map .r{background:var(--okb);border-color:var(--ok)}.map .w{background:var(--nob);border-color:var(--no)}.map .now{outline:2px solid var(--a)}
+.warn{background:var(--wb);color:var(--w);border-radius:8px;padding:10px 12px;margin-top:12px;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;font-size:.86rem;margin:10px 0}th,td{border:1px solid var(--l);padding:6px 8px;text-align:left;vertical-align:top}
+.bad{color:var(--no)}
+.opt.sel{border-color:var(--a);background:color-mix(in srgb,var(--a) 12%,var(--p))}.map .s{border-color:var(--a);background:color-mix(in srgb,var(--a) 15%,var(--p))}
+select,input[type=number]{font:inherit;background:var(--bg);color:var(--t);border:1px solid var(--l);border-radius:8px;padding:6px}
+.paper h1{font-size:1.2rem;margin-bottom:4px}.pq{margin:14px 0}
+@media print{header,.noprint{display:none!important}body{background:#fff;color:#000;font-size:12pt}main{padding:0;max-width:none}.card{border:0;padding:0}.pq{break-inside:avoid}.pb{break-before:page}.muted{color:#333}}
+</style></head><body><main>
+<header><h1>Luyện đề lâm sàng</h1>
+<button id="bHome">Thư viện</button><button id="bExam">Tạo đề thi</button><button id="bImport" class="pri">Nhập bài</button>
+<button id="bBackup">Xuất sao lưu</button><label class="file">Khôi phục<input id="fRestore" type="file" accept=".json" hidden></label></header>
+<div id="view"></div></main>
+<script type="text/plain" id="seed">Câu 1. Thai phụ 28 tuổi, PARA 0000, thai 41 tuần 2 ngày, vào khoa Sản bệnh viện tỉnh vì quá ngày dự sinh. Tiền sử nội ngoại khoa bình thường, thai kỳ diễn tiến thuận lợi, không có sẹo mổ tử cung. Hiện tại sản phụ không đau bụng, không ra nước hay ra huyết âm đạo.
+Sinh hiệu: mạch 82 lần/phút, huyết áp 115/75 mmHg, nhiệt độ 36.7°C. Khám bụng: tử cung hình trứng, bề cao tử cung 33 cm, chưa ghi nhận cơn co. Khám âm đạo: cổ tử cung mật độ trung bình, hướng trung gian, xóa 50%, mở 1 cm, ngôi đầu ở vị trí -2, màng ối còn.
+Siêu âm ghi nhận 1 thai sống ngôi đầu, ước cân 3300 g, chỉ số ối 11 cm, nhau bám mặt sau đáy tử cung. Biểu đồ tim thai nhóm I.
+Nhận định nào sau đây phù hợp nhất về tình trạng cổ tử cung và hướng tiếp cận ban đầu?
+A. Điểm Bishop 6, truyền tĩnh mạch oxytocin ngay
+B. Điểm Bishop 7, thực hiện bấm ối sớm
+C. Điểm Bishop 5, làm chín muồi cổ tử cung
+D. Điểm Bishop 4, chỉ định mổ lấy thai chủ động
+E. Điểm Bishop 8, khởi phát bằng misoprostol uống
+
+Câu 2. Thai phụ 31 tuổi, PARA 1001, thai 39 tuần 3 ngày theo siêu âm quý I, đái tháo đường thai kỳ kiểm soát ổn bằng chế độ ăn, vào khoa Sản bệnh viện tỉnh vì ra huyết âm đạo lượng ít, màu đỏ tươi, không kèm đau bụng. Lần sinh trước sinh thường cách đây 4 năm.
+Sinh hiệu: mạch 86 lần/phút, huyết áp 110/70 mmHg, nhiệt độ 36.8°C. Khám bụng: tử cung mềm, không có cơn co, không ấn đau. Đặt mỏ vịt thấy ít máu đỏ sẫm đọng ở túi cùng sau.
+Siêu âm đường âm đạo ghi nhận 1 thai sống ngôi đầu, ước cân 3200 g, nước ối bình thường, mép bánh nhau mặt sau phủ qua lỗ trong cổ tử cung 25 mm. Biểu đồ tim thai nhóm I.
+Hướng xử trí nào sau đây phù hợp nhất tại thời điểm hiện tại?
+A. Mổ lấy thai ngay trong ngày nhập viện
+B. Theo dõi nội trú, mổ khi ra huyết nhiều
+C. Tiêm corticosteroid, trì hoãn mổ thêm 48 giờ
+D. Khám âm đạo tại phòng mổ rồi quyết định
+E. Hẹn mổ chủ động khi thai đủ 40 tuần
+
+Câu 3. Thai phụ 26 tuổi, PARA 0000, đến khoa Sản bệnh viện huyện vì nghĩ thai đã quá ngày dự sinh. Sản phụ kinh nguyệt không đều, không nhớ ngày kinh cuối, không khám thai quý I và chỉ có một kết quả siêu âm duy nhất lúc thai 30 tuần ước tính tuổi thai hiện tại là 41 tuần 4 ngày.
+Sinh hiệu: mạch 80 lần/phút, huyết áp 110/70 mmHg, nhiệt độ 36.6°C. Khám bụng: bề cao tử cung 32 cm, chưa có cơn co tử cung, thai máy bình thường. Khám âm đạo: cổ tử cung đóng kín, dài 3 cm, mật độ chắc, hướng sau, ối còn.
+Xét nghiệm nước tiểu âm tính với protein và glucose.
+Bước đánh giá nào sau đây cần ưu tiên thực hiện nhất trước khi quyết định khởi phát chuyển dạ?
+A. Xét nghiệm công thức máu và đông máu cơ bản
+B. Làm nghiệm pháp dung nạp glucose đường uống ngay
+C. Đo độ dài kênh cổ tử cung qua đường âm đạo
+D. Chọc ối đánh giá độ trưởng thành phổi của thai
+E. Ghi biểu đồ tim thai và siêu âm kiểm tra thai
+
+Câu 4. Thai phụ 24 tuổi, PARA 0000, thai 41 tuần 1 ngày, vào khoa Sản bệnh viện tỉnh để khởi phát chuyển dạ theo hẹn. Tiền sử khỏe mạnh, không có sẹo mổ tử cung, không dị ứng thuốc.
+Sinh hiệu: mạch 78 lần/phút, huyết áp 115/70 mmHg, nhiệt độ 36.7°C. Khám bụng: chưa có cơn co tử cung. Khám âm đạo: cổ tử cung đóng kín, dài 3 cm, mật độ chắc, hướng sau, ngôi đầu ở vị trí -3, màng ối còn.
+Siêu âm ghi nhận 1 thai sống ngôi đầu, ước cân 3300 g, chỉ số ối 10 cm, nhau bám đáy. Biểu đồ tim thai cơ bản 140 lần/phút, dao động nội tại 10 nhịp/phút, có nhịp tăng, không có nhịp giảm.
+Theo ACOG CPG số 9, phác đồ misoprostol đường âm đạo nào phù hợp nhất để bắt đầu?
+A. Đặt 50 mcg, lặp lại mỗi 2 giờ
+B. Đặt 25 mcg, lặp lại mỗi 4 giờ
+C. Đặt 25 mcg, lặp lại mỗi 2 giờ
+D. Đặt 50 mcg, lặp lại mỗi 3 giờ
+E. Đặt 100 mcg, lặp lại mỗi 4 giờ
+
+Câu 5. Thai phụ 32 tuổi, PARA 1001, thai 40 tuần 5 ngày, vào khoa Sản bệnh viện trung ương vì quá ngày dự sinh. Tiền sử mổ lấy thai ngang đoạn dưới tử cung 3 năm trước do ngôi mông, hậu phẫu ổn định. Sản phụ có nguyện vọng sinh đường âm đạo sau mổ lấy thai.
+Sinh hiệu: mạch 84 lần/phút, huyết áp 120/75 mmHg, nhiệt độ 36.8°C. Khám bụng: vết mổ cũ liền tốt, không ấn đau vùng đoạn dưới, chưa có cơn co tử cung. Khám âm đạo: cổ tử cung mở 1 cm, xóa 30%, mật độ chắc, hướng sau, ngôi đầu ở vị trí -2, ối còn.
+Siêu âm ghi nhận 1 thai sống ngôi đầu, ước cân 3100 g, chỉ số ối 11 cm, nhau bám mặt sau đáy tử cung. Biểu đồ tim thai nhóm I.
+Biện pháp làm chín muồi cổ tử cung nào sau đây an toàn và phù hợp nhất?
+A. Đặt viên misoprostol 25 mcg vào túi cùng sau âm đạo
+B. Cho uống misoprostol 50 mcg lặp lại mỗi 4 giờ một lần
+C. Truyền tĩnh mạch oxytocin liều cao tăng dần mỗi 15 phút
+D. Đặt ống thông Foley qua lỗ trong cổ tử cung bơm bóng
+E. Đặt hệ thống dinoprostone 10 mg giải phóng chậm âm đạo
+
+Câu 6. Thai phụ 29 tuổi, PARA 0000, thai 41 tuần 0 ngày, tiền sử không có vết mổ cũ, vào khoa Sản bệnh viện tỉnh để khởi phát chuyển dạ.
+Sinh hiệu: mạch 80 lần/phút, huyết áp 115/75 mmHg, nhiệt độ 36.7°C. Khám âm đạo: cổ tử cung mở 1 cm, xóa 40%, mật độ chắc, hướng sau, ngôi đầu ở vị trí -2, ối còn.
+Siêu âm ghi nhận thai sống ngôi đầu, ước cân 3250 g, nước ối bình thường. Biểu đồ tim thai nhóm I. Thai phụ được chỉ định đặt hệ thống dinoprostone 10 mg giải phóng chậm vào túi cùng sau âm đạo.
+Biện pháp theo dõi và chăm sóc nào sau đây phù hợp nhất ngay sau khi đặt thuốc?
+A. Cho thai phụ đi lại tự do ngay sau khi đặt thuốc
+B. Cho thai phụ nằm nghỉ và theo dõi CTG liên tục
+C. Truyền tĩnh mạch oxytocin phối hợp ngay sau 15 phút
+D. Lưu thuốc tối đa 48 giờ nếu chưa có cơn co
+E. Rút thuốc ngay lập tức khi có cơn co đầu tiên
+
+Câu 7. Thai phụ 27 tuổi, PARA 1001, thai 40 tuần 4 ngày, tiền sử sinh thường 1 lần nặng 3200 g, đang khởi phát chuyển dạ tại khoa Sản bệnh viện tỉnh bằng oxytocin theo phác đồ liều thấp, tốc độ khởi đầu 2 mUI/phút.
+Sinh hiệu: mạch 82 lần/phút, huyết áp 115/70 mmHg, nhiệt độ 36.8°C. Sau 40 phút truyền có 2 cơn co trong 10 phút, mỗi cơn 25 giây, cường độ yếu. Khám âm đạo: cổ tử cung mở 3 cm, xóa 70%, mật độ mềm, ngôi đầu ở vị trí -1, ối còn.
+Biểu đồ tim thai nhóm I.
+Điều chỉnh nào sau đây phù hợp nhất lúc này?
+A. Giữ nguyên tốc độ 2 mUI/phút thêm 2 giờ
+B. Giảm tốc độ truyền còn 1 mUI/phút
+C. Tăng tốc độ truyền thêm 6 mUI/phút
+D. Tăng thẳng tốc độ truyền lên 12 mUI/phút
+E. Tăng tốc độ truyền thêm 2 mUI/phút
+
+Câu 8. Thai phụ 30 tuổi, PARA 0000, thai 41 tuần 2 ngày, đang được truyền tĩnh mạch oxytocin khởi phát chuyển dạ tại khoa Sản bệnh viện tỉnh. Hiện tại thai phụ than đau bụng nhiều hơn so với 1 giờ trước.
+Sinh hiệu: mạch 90 lần/phút, huyết áp 120/75 mmHg, nhiệt độ 36.8°C. Khám bụng: tử cung mềm giữa các cơn co. Khám âm đạo: cổ tử cung mở 4 cm, xóa 80%, ngôi đầu ở vị trí -1, nước ối trong.
+Theo dõi trên biểu đồ tim thai và cơn co trong 30 phút liên tiếp ghi nhận tổng cộng 19 cơn co tử cung, nhịp tim thai cơ bản 140 lần/phút, dao động nội tại 10 nhịp/phút, có nhịp tăng, không có nhịp giảm.
+Nhận định nào sau đây chính xác nhất về tình trạng hiện tại trên biểu đồ theo dõi?
+A. Cơn co cường tính không kèm bất thường tim thai
+B. Cơn co cường tính kèm suy thai cấp tính nặng
+C. Cơn co tử cung bình thường trong giai đoạn hoạt động
+D. Cơn co tử cung thưa cần tăng liều oxytocin ngay
+E. Tăng trương lực cơ bản tử cung do nhau bong non
+
+Câu 9. Thai phụ 25 tuổi, PARA 0000, thai 40 tuần 6 ngày, đang được khởi phát chuyển dạ bằng hệ thống dinoprostone 10 mg đặt túi cùng sau âm đạo được 4 giờ tại khoa Sản bệnh viện tỉnh. Thai phụ đột ngột than đau bụng dữ dội và liên tục.
+Sinh hiệu: mạch 96 lần/phút, huyết áp 115/70 mmHg, nhiệt độ 36.9°C. Khám bụng: tử cung co 7 cơn trong 10 phút, khoảng nghỉ ngắn. Khám âm đạo: cổ tử cung mở 2 cm, xóa 60%, ối còn, còn sờ thấy dây rút của hệ thống thuốc.
+Biểu đồ tim thai ghi nhận nhịp cơ bản 135 lần/phút, xuất hiện nhiều nhịp giảm muộn lặp lại sau mỗi cơn co, dao động nội tại giảm còn 3 nhịp/phút.
+Hành động ưu tiên hàng đầu nào sau đây cần thực hiện ngay lập tức?
+A. Tiêm tĩnh mạch ngay một liều thuốc giảm đau pethidine
+B. Bấm ối ngay để đánh giá màu sắc nước ối
+C. Rút ngay hệ thống dinoprostone và hồi sức thai
+D. Tiếp tục theo dõi thêm 30 phút trước khi xử trí
+E. Truyền tĩnh mạch oxytocin liều thấp để điều hòa cơn co
+
+Câu 10. Thai phụ 28 tuổi, PARA 0000, thai 38 tuần 5 ngày, vào khoa Sản bệnh viện tỉnh vì ra nước âm đạo ồ ạt cách nhập viện 2 giờ. Không đau bụng, không sốt, thai máy bình thường.
+Sinh hiệu: mạch 84 lần/phút, huyết áp 110/70 mmHg, nhiệt độ 36.8°C. Khám bụng: tử cung mềm, chưa có cơn co. Đặt mỏ vịt thấy nước ối trong chảy ra từ lỗ cổ tử cung, nghiệm pháp nitrazine dương tính. Khám âm đạo bằng tay hạn chế: cổ tử cung mở 2 cm, xóa 60%, mật độ mềm, hướng trung gian, ngôi đầu ở vị trí -1.
+Siêu âm ghi nhận 1 thai sống ngôi đầu, ước cân 3100 g. Biểu đồ tim thai nhóm I. Công thức máu: bạch cầu 10.2 G/L, CRP 4 mg/L.
+Hướng xử trí nào sau đây phù hợp nhất cho thai phụ này?
+A. Đặt bóng Foley qua cổ tử cung làm chín muồi
+B. Theo dõi chờ chuyển dạ tự nhiên trong 72 giờ
+C. Chỉ định mổ lấy thai cấp cứu ngay lập tức
+D. Truyền tĩnh mạch oxytocin khởi phát chuyển dạ ngay
+E. Thực hiện lóc ối và cho về theo dõi ngoại trú
+
+Câu 11. Thai phụ 33 tuổi, PARA 2002, thai 39 tuần 4 ngày, vào khoa Sản bệnh viện tỉnh để khởi phát chuyển dạ vì tiền sản giật không dấu hiệu nặng. Hai lần sinh trước đều sinh thường.
+Sinh hiệu: mạch 86 lần/phút, huyết áp 145/90 mmHg, nhiệt độ 36.7°C. Không đau đầu, không nhìn mờ, không đau thượng vị. Khám âm đạo: cổ tử cung mở 3 cm, xóa 70%, mật độ mềm, hướng trước, đầu ối phồng, ngôi đầu còn cao di động ở vị trí -3.
+Siêu âm ghi nhận 1 thai sống ngôi đầu, ước cân 3400 g, chỉ số ối 26 cm. Xét nghiệm: tiểu cầu 210 G/L, AST 24 U/L, creatinin 62 µmol/L, protein niệu 0.6 g/24 giờ. Biểu đồ tim thai nhóm I.
+Lý do nào sau đây khiến việc bấm ối đơn thuần tại thời điểm này không được ưu tiên?
+A. Nguy cơ cao gây sa dây rốn do ngôi cao
+B. Cổ tử cung chưa đủ điều kiện thuận lợi để bấm
+C. Bấm ối làm tăng huyết áp đột ngột ở mẹ
+D. Nguy cơ cao gây vỡ tử cung do đa sản
+E. Làm giảm hiệu quả của thuốc oxytocin truyền sau đó
+
+Câu 12. Thai phụ 26 tuổi, PARA 0000, thai 41 tuần 3 ngày, tiền sử khỏe mạnh, không có sẹo mổ tử cung, vào khoa Sản bệnh viện trung ương để khởi phát chuyển dạ.
+Sinh hiệu: mạch 80 lần/phút, huyết áp 115/70 mmHg, nhiệt độ 36.7°C. Khám bụng: chưa có cơn co tử cung. Khám âm đạo: cổ tử cung mở 1 cm, xóa 30%, mật độ chắc, hướng sau, ngôi đầu ở vị trí -3, màng ối còn.
+Siêu âm ghi nhận 1 thai sống ngôi đầu, ước cân 3400 g, chỉ số ối 10 cm, nhau bám đáy mặt sau. Biểu đồ tim thai nhóm I.
+Cách phối hợp nào sau đây phù hợp nhất để rút ngắn thời gian đến khi sinh?
+A. Misoprostol âm đạo phối hợp truyền oxytocin đồng thời
+B. Bóng Foley phối hợp bấm ối ngay từ đầu
+C. Bóng Foley phối hợp misoprostol đặt âm đạo
+D. Dinoprostone âm đạo phối hợp truyền oxytocin đồng thời
+E. Misoprostol âm đạo phối hợp dinoprostone đặt âm đạo
+
+Câu 13. Thai phụ 27 tuổi, PARA 0000, thai 39 tuần 4 ngày, đến khám thai định kỳ tại phòng khám Sản bệnh viện tỉnh. Thai kỳ hoàn toàn bình thường, không có sẹo mổ tử cung. Thai phụ mong muốn giảm nguy cơ phải nhập viện khởi phát chuyển dạ bằng thuốc nếu thai quá ngày.
+Sinh hiệu: mạch 78 lần/phút, huyết áp 110/70 mmHg, nhiệt độ 36.6°C. Khám bụng: chưa có cơn co. Khám âm đạo: cổ tử cung mở 1 cm, xóa 50%, mật độ trung bình, hướng trung gian, ngôi đầu ở vị trí -2, màng ối còn.
+Siêu âm ghi nhận 1 thai sống ngôi đầu, ước cân 3200 g, nhau bám đáy mặt sau, chỉ số ối 12 cm. Biểu đồ tim thai nhóm I.
+Biện pháp nào sau đây phù hợp nhất để thực hiện tại lần khám này?
+A. Bấm ối ngay tại phòng khám rồi cho nhập viện
+B. Kê đơn misoprostol đường uống mang về nhà tự dùng
+C. Đặt bóng Foley tại phòng khám rồi cho về nhà
+D. Truyền tĩnh mạch oxytocin liều thấp tại phòng khám ngoại trú
+E. Thực hiện lóc ối bằng tay sau khi tư vấn đồng thuận
+
+Câu 14. Thai phụ 29 tuổi, PARA 0000, thai 41 tuần 1 ngày, đang khởi phát chuyển dạ tại khoa Sản bệnh viện trung ương. Sau khi đặt bóng Foley 12 giờ, cổ tử cung mở 3 cm, xóa 70%, thai phụ được bấm ối (nước ối trong) và truyền tĩnh mạch oxytocin.
+Hiện tại đã sau 8 giờ kể từ khi bấm ối và truyền oxytocin. Sinh hiệu: mạch 86 lần/phút, huyết áp 115/75 mmHg, nhiệt độ 36.8°C. Cơn co tử cung đạt 4 cơn trong 10 phút, cường độ khá. Khám âm đạo: cổ tử cung vẫn mở 3 cm, xóa 80%, ngôi đầu ở vị trí -1, không có bướu huyết thanh.
+Biểu đồ tim thai nhóm I liên tục từ đầu chuyển dạ.
+Hướng xử trí nào sau đây phù hợp nhất tại thời điểm này?
+A. Chẩn đoán khởi phát thất bại và mổ lấy thai ngay
+B. Ngưng truyền oxytocin và cho sản phụ về nhà nghỉ
+C. Chuyển sang đặt lại hệ thống dinoprostone 10 mg âm đạo
+D. Tiếp tục truyền oxytocin và theo dõi tiến triển chuyển dạ
+E. Thực hiện giác hút sản khoa hỗ trợ sinh ngay lập tức
+
+Câu 15. Thai phụ 30 tuổi, PARA 1001, thai 41 tuần 2 ngày, đến khám tại trạm y tế xã vùng sâu cách bệnh viện huyện 45 phút di chuyển bằng xe cấp cứu. Trạm y tế chỉ có phòng sinh thường cơ bản, không có máy theo dõi nhịp tim thai liên tục và không có phòng mổ.
+Sinh hiệu: mạch 80 lần/phút, huyết áp 115/75 mmHg, nhiệt độ 36.7°C. Khám bụng: chưa có cơn co tử cung, bề cao tử cung 33 cm, nghe tim thai bằng ống nghe gỗ đều 144 lần/phút. Khám âm đạo: cổ tử cung đóng kín, dài 3 cm, mật độ chắc, ối còn.
+Quyết định xử trí nào sau đây phù hợp nhất với năng lực tuyến y tế hiện tại?
+A. Đặt viên misoprostol 25 mcg âm đạo và theo dõi tại trạm
+B. Tư vấn và chuyển tuyến lên bệnh viện có phòng mổ
+C. Pha oxytocin truyền tĩnh mạch chậm rồi chuyển tuyến trên
+D. Đặt bóng Foley qua cổ tử cung rồi theo dõi tại chỗ
+E. Bấm ối ngay tại trạm để kích thích chuyển dạ sớm
+
+PHẦN 2: ĐÁP ÁN VÀ BIỆN LUẬN
+Câu 1 — Đáp án: C
+Chuỗi suy luận: Tính điểm Bishop: mở 1 cm (1đ) + xóa 50% (1đ) + mật độ trung bình (1đ) + hướng trung gian (1đ) + vị trí ngôi -2 (1đ) = 5 điểm. Ngưỡng Bishop < 6 là cổ tử cung không thuận lợi → cần làm chín muồi cổ tử cung trước khi dùng oxytocin.
+
+Bảng 3.1:
+| Phương án | Sẽ ĐÚNG nếu | Dữ kiện trong stem làm nó SAI | Mã bẫy |
+|---|---|---|---|
+| A | Tổng Bishop ≥ 6–8 (thuận lợi) | Tổng điểm cộng thực tế là 5 | sai_thu_tu |
+| B | Tổng Bishop ≥ 7, ngôi cố định | Tổng điểm là 5, ngôi -2 | sai_thu_tu |
+| D | Có chống chỉ định sinh ngả âm đạo hoặc suy thai | Thai kỳ bình thường, CTG nhóm I | qua_xam_lan |
+| E | Điểm Bishop ≥ 8 không cần misoprostol; misoprostol dùng khi CTC chưa thuận lợi | Tổng điểm là 5 và sai chỉ định cặp | bat_tu_khoa |
+
+Dữ kiện nhiễu: Chỉ số ối 11 cm, ước cân 3300 g (bình thường, không cản trở KPCD).
+
+Nguồn: ACOG CPG No. 9; VJoG – BV Trường ĐHYD Huế.
+
+Câu 2 — Đáp án: A
+Chuỗi suy luận: T1: Ra huyết không đau, mép nhau phủ qua lỗ trong = nhau tiền đạo. T2: Thai 39 tuần 3 ngày đã quá mốc mổ chủ động 36 0/7 đến 37 6/7 tuần. T3: Đã ra huyết, không còn lợi ích khi chờ → mổ lấy thai trong ngày.
+
+Bảng 3.1:
+| Phương án | Sẽ ĐÚNG nếu | Dữ kiện trong stem làm nó SAI | Mã bẫy |
+|---|---|---|---|
+| B | Thai non tháng, ra huyết ít đã ngừng | Thai 39 tuần 3 ngày | qua_bao_ton |
+| C | Thai non tháng cần hỗ trợ trưởng thành phổi | Thai đã đủ tháng | phan_biet_hep |
+| D | Không xác định được vị trí nhau và đã chuẩn bị mổ sẵn | Siêu âm đường âm đạo đã xác định nhau phủ lỗ trong | guideline_cu |
+| E | Thai kỳ không có nhau tiền đạo và có chỉ định mổ chủ động khác | Nhau tiền đạo đã ra huyết | qua_bao_ton |
+
+Dữ kiện nhiễu: Đái tháo đường thai kỳ ổn định, lượng máu ít, tim thai nhóm I.
+
+Nguồn: SMFM/ACOG, thời điểm chấm dứt thai kỳ có chỉ định.
+
+Câu 3 — Đáp án: E
+Chuỗi suy luận: Sản phụ không nhớ ngày kinh cuối, không có siêu âm quý I nên tuổi thai chưa chắc chắn; ngoài ra bắt buộc phải đánh giá sức khỏe thai (CTG) và ngôi/nhau/ối (siêu âm) trước mọi quyết định KPCD.
+
+Bảng 3.1:
+| Phương án | Sẽ ĐÚNG nếu | Dữ kiện trong stem làm nó SAI | Mã bẫy |
+|---|---|---|---|
+| A | Nghi ngờ rối loạn đông máu hoặc tiền sản giật nặng | Sinh hiệu ổn, protein niệu âm tính | dung_nhung_chua_uu_tien |
+| B | Tầm soát ĐTĐ thai kỳ ở tuần 24–28 | Thai đã gần/quá đủ tháng, nước tiểu âm tính | sai_thu_tu |
+| C | Đánh giá nguy cơ sinh non | Sản phụ vào viện vì quá ngày dự sinh | phan_biet_hep |
+| D | Cần chấm dứt thai kỳ sớm ở tuổi thai chưa rõ nhưng không có chỉ định bắt buộc hiện đại | Không còn khuyến cáo thường quy trước KPCD | guideline_cu |
+
+Dữ kiện nhiễu: Bề cao tử cung 32 cm, nước tiểu âm tính.
+
+Nguồn: ACOG PB No. 107; VJoG.
+
+Câu 4 — Đáp án: B
+Chuỗi suy luận: Bishop 0, không sẹo mổ → làm chín muồi cổ tử cung. Misoprostol đường âm đạo được khuyến cáo 25 mcg mỗi 3 đến 6 giờ.
+
+Bảng 3.1:
+| Phương án | Sẽ ĐÚNG nếu | Dữ kiện trong stem làm nó SAI | Mã bẫy |
+|---|---|---|---|
+| A | Không phải phác đồ khuyến cáo | Liều cao và khoảng cách ngắn làm tăng cơn co cường tính | pho_qua_rong |
+| C | Dùng đường uống liều 20 đến 25 mcg | Câu hỏi là đường âm đạo, cần cách 3 đến 6 giờ | phan_biet_hep |
+| D | Không phải phác đồ khuyến cáo | 50 mcg gây nhiều cơn co cường tính hơn, 3 giờ là quá dày | pho_qua_rong |
+| E | Dùng đường uống 50 đến 100 mcg mỗi 4 giờ | Câu hỏi là đường âm đạo | phan_biet_hep |
+
+Dữ kiện nhiễu: Ước cân 3300 g, chỉ số ối 10 cm.
+
+Nguồn: ACOG CPG No. 9, 7/2025.
+
+Câu 5 — Đáp án: D
+Chuỗi suy luận: T1: Thai quá ngày, Bishop = 2 (không thuận lợi). T2: Có sẹo mổ lấy thai cũ (ngang đoạn dưới) muốn sinh thường (TOLAC). T3: Chống chỉ định prostaglandin (đặc biệt misoprostol) do nguy cơ vỡ tử cung cao → chọn phương pháp cơ học đặt bóng Foley.
+
+Bảng 3.1:
+| Phương án | Sẽ ĐÚNG nếu | Dữ kiện trong stem làm nó SAI | Mã bẫy |
+|---|---|---|---|
+| A | Không có sẹo mổ tử cung | Tiền sử mổ lấy thai 3 năm trước | bo_chong_chi_dinh |
+| B | Không có sẹo mổ tử cung | Tiền sử mổ lấy thai 3 năm trước | bo_chong_chi_dinh |
+| C | CTC đã thuận lợi và dùng liều thấp thận trọng | CTC chưa thuận lợi (Bishop 2) và liều cao tăng nguy cơ vỡ TC | sai_thu_tu |
+| E | Không có sẹo mổ tử cung | Có sẹo mổ cũ, PG nói chung tăng nguy cơ vỡ tử cung | bo_chong_chi_dinh |
+
+Dữ kiện nhiễu: Vết mổ cũ liền tốt, không ấn đau.
+
+Nguồn: ACOG PB No. 107; ACOG CPG No. 9.
+
+Câu 6 — Đáp án: B
+Chuỗi suy luận: Sau khi đặt hệ thống dinoprostone 10 mg âm đạo (Propess), cần cho thai phụ nằm nghỉ (thường 1–2 giờ đầu tránh rơi thuốc) và theo dõi CTG liên tục (ít nhất 1–2 giờ đầu và định kỳ/liên tục khi có cơn co) để phát hiện sớm cơn co cường tính.
+
+Bảng 3.1:
+| Phương án | Sẽ ĐÚNG nếu | Dữ kiện trong stem làm nó SAI | Mã bẫy |
+|---|---|---|---|
+| A | Đã qua thời gian nằm nghỉ ban đầu và CTG ổn | Ngay sau khi đặt thuốc dễ bị tuột hệ thống thuốc | sai_thu_tu |
+| C | Đã rút dinoprostone ít nhất 30 phút | Cấm dùng đồng thời oxytocin với dinoprostone | bo_chong_chi_dinh |
+| D | Không áp dụng (Propess chỉ lưu tối đa 12–24 giờ) | Vượt thời gian lưu tối đa của chế phẩm | guideline_cu |
+| E | Cơn co cường tính hoặc suy thai | Cơn co bình thường đầu tiên là mục tiêu của KPCD | qua_bao_ton |
+
+Dữ kiện nhiễu: Ước cân 3250 g.
+
+Nguồn: VJoG; ACOG CPG No. 9.
+
+Câu 7 — Đáp án: E
+Chuỗi suy luận: Cơn co chưa đạt, tim thai bình thường, đã đủ 40 phút → tăng liều. Phác đồ liều thấp tăng mỗi lần 1 đến 2 mUI/phút, cách nhau 15 đến 40 phút.
+
+Bảng 3.1:
+| Phương án | Sẽ ĐÚNG nếu | Dữ kiện trong stem làm nó SAI | Mã bẫy |
+|---|---|---|---|
+| A | Đã đạt cơn co hữu hiệu | Mới 2 cơn yếu trong 10 phút | qua_bao_ton |
+| B | Cơn co cường tính hoặc tim thai bất thường | Cơn co thưa, tim thai nhóm I | bat_tu_khoa |
+| C | Đang dùng phác đồ liều cao, mức tăng 3 đến 6 mUI/phút | Đang dùng phác đồ liều thấp | phan_biet_hep |
+| D | Không phù hợp với phác đồ tăng dần | Tăng vọt làm tăng nguy cơ cơn co cường tính | pho_qua_rong |
+
+Dữ kiện nhiễu: Tiền sử sinh thường 3200 g.
+
+Nguồn: AFP 2021;103(2):90-96, phác đồ oxytocin liều thấp và liều cao.
+
+Câu 8 — Đáp án: A
+Chuỗi suy luận: Tổng 19 cơn co trong 30 phút → trung bình 6.3 cơn co/10 phút (> 5 cơn co/10 phút tính trung bình trong 30 phút) = cơn co cường tính (tachysystole). CTG có nhịp cơ bản 140, dao động 10, có nhịp tăng, không nhịp giảm (nhóm I) → không kèm bất thường tim thai.
+
+Bảng 3.1:
+| Phương án | Sẽ ĐÚNG nếu | Dữ kiện trong stem làm nó SAI | Mã bẫy |
+|---|---|---|---|
+| B | CTG có nhịp giảm muộn/kéo dài hoặc mất dao động | CTG nhóm I hoàn toàn bình thường | bat_tu_khoa |
+| C | Tần số 3–5 cơn co/10 phút | Tần số 6.3 cơn co/10 phút (> 5) | phan_biet_hep |
+| D | Tần số < 3 cơn co/10 phút | Tần số 6.3 cơn co/10 phút | bat_tu_khoa |
+| E | Tử cung co cứng liên tục không nghỉ, ra huyết | Tử cung mềm giữa các cơn co, ối trong | phan_biet_hep |
+
+Dữ kiện nhiễu: Thai phụ than đau bụng nhiều hơn, CTC mở 4 cm.
+
+Nguồn: ACOG PB No. 107.
+
+Câu 9 — Đáp án: C
+Chuỗi suy luận: T1: 7 cơn co/10 phút + CTG nhịp giảm muộn lặp lại, dao động giảm = cơn co cường tính kèm suy thai. T2: Nguyên nhân đang hiện hữu là hệ thống dinoprostone 10 mg trong âm đạo (ưu điểm lớn nhất là rút ra được ngay). T3: Rút ngay hệ thống thuốc và tiến hành hồi sức thai (nằm nghiêng trái, truyền dịch, thở oxy, cân nhắc giảm co).
+
+Bảng 3.1:
+| Phương án | Sẽ ĐÚNG nếu | Dữ kiện trong stem làm nó SAI | Mã bẫy |
+|---|---|---|---|
+| A | Chuyển dạ bình thường cần giảm đau | Đang có suy thai cấp, pethidine ức chế thai và không giải quyết nguyên nhân | bo_chong_chi_dinh |
+| B | Chuyển dạ tiến triển bình thường | Không giải quyết nguyên nhân cơn co cường tính | sai_thu_tu |
+| D | Cơn co bình thường, CTG nhóm I | Đang có nhịp giảm muộn lặp lại và giảm dao động | qua_bao_ton |
+| E | Cơn co thưa | Đang cơn co cường tính 7 cơn/10 phút | bo_chong_chi_dinh |
+
+Dữ kiện nhiễu: Cổ tử cung mở 2 cm, xóa 60%.
+
+Nguồn: VJoG; ANMC/ACOG.
+
+Câu 10 — Đáp án: D
+Chuỗi suy luận: T1: Thai 38 tuần 5 ngày, ối vỡ non đủ tháng (PROM ≥ 37 tuần), không nhiễm trùng, CTG nhóm I. T2: Cổ tử cung thuận lợi (mở 2 cm, xóa 60%, mềm, trung gian, ngôi -1 → Bishop = 8). T3: Khởi phát chuyển dạ ngay bằng truyền tĩnh mạch oxytocin giúp giảm nguy cơ nhiễm trùng ối so với chờ đợi kéo dài.
+
+Bảng 3.1:
+| Phương án | Sẽ ĐÚNG nếu | Dữ kiện trong stem làm nó SAI | Mã bẫy |
+|---|---|---|---|
+| A | Ối còn, CTC không thuận lợi | Đã vỡ ối và CTC đã thuận lợi (tránh đặt dụng cụ tăng nhiễm trùng) | bo_chong_chi_dinh |
+| B | Không khuyến cáo chờ 72 giờ ở thai đủ tháng vỡ ối | Kéo dài thời gian vỡ ối làm tăng mạnh nguy cơ nhiễm trùng ối | qua_bao_ton |
+| C | Có suy thai hoặc chống chỉ định sinh ngả âm đạo | Ngôi đầu, CTG nhóm I | qua_xam_lan |
+| E | Ối còn nguyên vẹn | Đã vỡ ối, chống chỉ định lóc ối và cho về | bo_chong_chi_dinh |
+
+Dữ kiện nhiễu: Bạch cầu 10.2 G/L, CRP 4 mg/L (chưa có dấu hiệu nhiễm trùng).
+
+Nguồn: ACOG PB No. 107; BV Từ Dũ.
+
+Câu 11 — Đáp án: A
+Chuỗi suy luận: Thai phụ có đa ối nhẹ (AFI 26 cm) và ngôi đầu còn cao di động (-3). Bấm ối đơn thuần khi ngôi chưa cố định kèm đa ối có nguy cơ rất cao gây sa dây rốn.
+
+Bảng 3.1:
+| Phương án | Sẽ ĐÚNG nếu | Dữ kiện trong stem làm nó SAI | Mã bẫy |
+|---|---|---|---|
+| B | CTC đóng kín, cứng | CTC mở 3 cm, xóa 70%, mềm, hướng trước (rất thuận lợi) | bat_tu_khoa |
+| C | Không có cơ chế này | Bấm ối không gây tăng huyết áp mẹ | phan_biet_hep |
+| D | Dùng prostaglandin trên sẹo mổ cũ | Không có sẹo mổ cũ, bấm ối không gây vỡ TC | phan_biet_hep |
+| E | Ngược lại, bấm ối phối hợp giúp tăng hiệu quả oxytocin | Sai cơ chế | phan_biet_hep |
+
+Dữ kiện nhiễu: Tiền sản giật không dấu hiệu nặng (huyết áp 145/90 mmHg, xét nghiệm bình thường).
+
+Nguồn: BV Từ Dũ; ACOG PB No. 107.
+
+Câu 12 — Đáp án: C
+Chuỗi suy luận: Bishop 1, không sẹo mổ → cần làm chín muồi. Phối hợp phương pháp cơ học với thuốc rút ngắn thời gian đến khi sinh. Bóng Foley phối hợp misoprostol âm đạo 25 mcg là lựa chọn phù hợp.
+
+Bảng 3.1:
+| Phương án | Sẽ ĐÚNG nếu | Dữ kiện trong stem làm nó SAI | Mã bẫy |
+|---|---|---|---|
+| A | Dùng lần lượt, không đồng thời | Hai thuốc gây co dùng cùng lúc tăng cơn co cường tính | sai_thu_tu |
+| B | Cổ tử cung thuận lợi, đầu đã cố định | Ngôi -3, cổ tử cung chắc, hướng sau | sai_thu_tu |
+| D | Đã rút dinoprostone đủ thời gian rồi mới truyền | Đề nêu dùng đồng thời | bo_chong_chi_dinh |
+| E | Không có tình huống phù hợp để dùng cùng lúc | Hai prostaglandin cộng tác dụng gây co | bo_chong_chi_dinh |
+
+Dữ kiện nhiễu: Ước cân 3400 g.
+
+Nguồn: ACOG CPG No. 9, 7/2025.
+
+Câu 13 — Đáp án: E
+Chuỗi suy luận: Thai 39 tuần 4 ngày, thai kỳ bình thường, nhau bám đáy, CTC mở 1 cm (cho phép đưa ngón tay qua lỗ trong) → đủ điều kiện lóc ối (membrane sweeping) ngoại trú sau khi tư vấn đồng thuận, giúp giải phóng prostaglandin nội sinh và giảm tỷ lệ phải KPCD chính thức.
+
+Bảng 3.1:
+| Phương án | Sẽ ĐÚNG nếu | Dữ kiện trong stem làm nó SAI | Mã bẫy |
+|---|---|---|---|
+| A | Đã có chỉ định KPCD nội trú và ngôi cố định | Không có chỉ định chấm dứt thai kỳ ngay tại 39 tuần 4 ngày | qua_xam_lan |
+| B | Không bao giờ cho tự dùng misoprostol tại nhà | Nguy cơ cơn co cường tính, suy thai không kiểm soát | bo_chong_chi_dinh |
+| C | Đã có chỉ định KPCD | Thai kỳ bình thường 39 tuần 4 ngày chưa có chỉ định KPCD | qua_xam_lan |
+| D | Cấm truyền oxytocin ngoại trú | Phải theo dõi nội trú có CTG | sai_tuyen_phap_ly |
+
+Dữ kiện nhiễu: Ước cân 3200 g, chỉ số ối 12 cm.
+
+Nguồn: BV Từ Dũ; ACOG.
+
+Câu 14 — Đáp án: D
+Chuỗi suy luận: Thai phụ đang ở pha tiềm tàng (CTC 3 cm), mới được 8 giờ sau bấm ối và truyền oxytocin, CTG nhóm I, không sốt. Theo ACOG/SMFM, chỉ chẩn đoán KPCD thất bại khi đã truyền oxytocin đạt cơn co hữu hiệu kèm vỡ ối ít nhất 12–18 giờ mà không vào pha hoạt động → tiếp tục truyền oxytocin và theo dõi.
+
+Bảng 3.1:
+| Phương án | Sẽ ĐÚNG nếu | Dữ kiện trong stem làm nó SAI | Mã bẫy |
+|---|---|---|---|
+| A | Đã qua ≥ 12–18 giờ vỡ ối + oxytocin đủ cơn co không tiến triển | Mới được 8 giờ, CTG nhóm I | qua_xam_lan |
+| B | Ối còn và chưa vào chuyển dạ | Đã bấm ối, không thể cho về | bo_chong_chi_dinh |
+| C | Ối còn, CTC chưa thuận lợi | Đã vỡ ối và đã có 4 cơn co/10 phút | sai_thu_tu |
+| E | CTC mở trọn 10 cm, ngôi lọt thấp | CTC mới mở 3 cm, ngôi -1 | bo_chong_chi_dinh |
+
+Dữ kiện nhiễu: Không có bướu huyết thanh, nước ối trong.
+
+Nguồn: The ObG Project / ACOG.
+
+Câu 15 — Đáp án: B
+Chuỗi suy luận: Thai 41 tuần 2 ngày có chỉ định KPCD, nhưng trạm y tế xã không có máy theo dõi CTG và không có phòng mổ cấp cứu. KPCD chỉ được thực hiện tại cơ sở có khả năng theo dõi tim thai và xử trí mổ lấy thai cấp cứu khi có biến chứng (suy thai, sa dây rốn, vỡ tử cung) → tư vấn và chuyển tuyến trên.
+
+Bảng 3.1:
+| Phương án | Sẽ ĐÚNG nếu | Dữ kiện trong stem làm nó SAI | Mã bẫy |
+|---|---|---|---|
+| A | Tại bệnh viện có CTG và phòng mổ | Trạm y tế xã không có CTG và phòng mổ | sai_tuyen_phap_ly |
+| C | Không bao giờ truyền oxytocin khi đang chuyển tuyến | Nguy cơ suy thai trên đường vận chuyển | sai_tuyen_phap_ly |
+| D | Tại bệnh viện có khả năng xử trí cấp cứu sản khoa | Vượt năng lực tuyến xã | sai_tuyen_phap_ly |
+| E | Tại bệnh viện, CTC thuận lợi, ngôi cố định | CTC đóng kín và vượt năng lực tuyến xã | sai_tuyen_phap_ly |
+
+Dữ kiện nhiễu: Bề cao tử cung 33 cm, tim thai 144 lần/phút.
+
+Nguồn: VJoG; ACOG PB No. 107.</script>
+<script>
+"use strict";
+const KEY="luyende_v1", L="ABCDE";
+const NOTES={};
+const $=id=>document.getElementById(id);
+const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids.filter(k=>k!=null));return e};
+const btn=(text,fn,cls="")=>el("button",{textContent:text,onclick:fn,className:cls});
+
+/* ---- đọc file ---- */
+function parseText(raw){
+  const lines=raw.replace(/\r/g,"").split("\n").map(s=>{
+    s=s.trim().replace(/\*\*/g,"").replace(/^#+\s*/,"").replace(/^[*\-]\s+/,"");return s});
+  const qs={};let cur=null,part=1,field=null;
+  for(const s of lines){
+    let m;
+    if(/^PHẦN\s*2/i.test(s)){part=2;cur=null;continue}
+    if(m=s.match(/^Câu\s+(\d+)\s*[—–\-:.]\s*Đáp án\s*:?\s*([A-E])\b/i)){
+      part=2;cur=qs[m[1]]||(qs[m[1]]={n:+m[1],stem:"",options:{}});cur.answer=m[2].toUpperCase();cur.table=[];field=null;continue}
+    if(part===1){
+      if(m=s.match(/^Câu\s+(\d+)\s*[.:)]\s*(.*)$/i)){cur=qs[m[1]]={n:+m[1],stem:m[2],options:{}};continue}
+      if(!cur||!s||/^<\/?pasted/.test(s))continue;
+      if(m=s.match(/^([A-E])\s*[.)]\s+(.*)$/)){cur.options[m[1]]=m[2];continue}
+      if(!Object.keys(cur.options).length)cur.stem+=(cur.stem?"\n":"")+s;
+    }else if(cur&&s){
+      if(m=s.match(/^(Chuỗi suy luận|Dữ kiện nhiễu|Nguồn)\s*:\s*(.*)$/i)){
+        field={"c":"reason","d":"noise","n":"source"}[m[1][0].toLowerCase()];cur[field]=m[2];continue}
+      if(s.startsWith("|")){const c=s.split("|").slice(1,-1).map(x=>x.trim());
+        if(/^[A-E]$/.test(c[0]))cur.table.push(c);field=null;continue}
+      if(/^Bảng/i.test(s)||/^<\/?pasted/.test(s)||/^-{3,}$/.test(s)){field=null;continue}
+      if(field)cur[field]+="\n"+s;
+    }
+  }
+  return Object.values(qs).sort((a,b)=>a.n-b.n);
+}
+function parseJSON(raw){
+  const d=JSON.parse(raw.replace(/^\s*```(json)?|```\s*$/g,""));
+  const arr=Array.isArray(d)?d:d.cau_hoi||[];
+  return arr.map((q,i)=>{
+    const src=q.phuong_an||q.options||{},options={},table=[];
+    for(const k of Object.keys(src)){const v=src[k];options[k]=typeof v==="string"?v:v.text;
+      if(typeof v==="object"&&v.sai_vi)table.push([k,v.dung_neu||"",v.sai_vi,v.kieu_bay||""])}
+    return {n:q.id||i+1,stem:[q.stem,q.lead_in].filter(Boolean).join("\n"),options,table,answer:q.dap_an,
+      reason:q.bien_luan||q.giai_thich||"",noise:[].concat(q.du_kien_nhieu||[]).join("; "),source:q.nguon||""};
+  });
+}
+function parse(raw){const t=raw.trim();const qs=/^(\{|\[|```)/.test(t)?parseJSON(t):parseText(t);
+  const name=/^(\{|```)/.test(t)?(()=>{try{return JSON.parse(t.replace(/^```(json)?|```$/g,"")).bai}catch(e){return ""}})():"";
+  const errors=[];
+  if(!qs.length)errors.push("Không tìm thấy câu hỏi nào.");
+  for(const q of qs){
+    if(!q.stem)errors.push(`Câu ${q.n}: thiếu nội dung.`);
+    if(Object.keys(q.options).length<4)errors.push(`Câu ${q.n}: thiếu phương án.`);
+    if(!q.answer||!q.options[q.answer])errors.push(`Câu ${q.n}: thiếu đáp án hoặc đáp án không khớp.`);
+  }
+  return {qs,errors,name};
+}
+
+/* ---- lưu trữ ---- */
+let db=null,memoryOnly=false;
+try{db=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){
+  if(!memoryOnly){memoryOnly=true;alert("Trình duyệt không lưu được. Hãy bấm Xuất sao lưu trước khi đóng.")}}}
+const lesson=(name,qs)=>({id:"b"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),name,qs,ans:{},flag:{}});
+if(!db||!Array.isArray(db.lessons)){
+  const s=parse($("seed").textContent);
+  s.qs.forEach(q=>{if(NOTES[q.n])q.note=NOTES[q.n]});
+  db={rev:2,lessons:[lesson("Khởi phát chuyển dạ",s.qs)]};save();
+}
+
+if((db.rev||1)<2){
+  const s=parse($("seed").textContent);
+  for(const b of db.lessons){
+    if(b.qs.length!==15||!b.qs[1].stem.startsWith("Thai phụ 31 tuổi, PARA 1001, thai 39 tuần 3"))continue;
+    for(const i of [1,3,4,6,11]){b.qs[i]=s.qs[i];if(i!==4)delete b.ans[i]}
+  }
+  db.rev=2;save();
+}
+
+/* ---- thư viện ---- */
+let run=null;
+const view=()=>{const v=$("view");v.textContent="";return v};
+const idx=b=>b.qs.map((_,i)=>i);
+const shuffle=a=>a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+const download=(name,text,type="text/plain")=>{const a=el("a",{href:URL.createObjectURL(new Blob([text],{type:type+";charset=utf-8"})),download:name});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+const safeName=s=>s.replace(/[^\p{L}\p{N} ._-]/gu," ").replace(/\s+/g," ").trim()||"Bai";
+function home(){
+  run=null;const v=view(),g=el("div",{className:"grid"});
+  if(!db.lessons.length)v.append(el("p",{className:"muted",textContent:"Chưa có bài. Bấm Nhập bài."}));
+  for(const b of db.lessons){
+    const done=b.qs.filter((q,i)=>b.ans[i]).length,right=b.qs.filter((q,i)=>b.ans[i]===q.answer).length;
+    const wrong=idx(b).filter(i=>b.ans[i]&&b.ans[i]!==b.qs[i].answer),flagged=idx(b).filter(i=>b.flag[i]);
+    const wb=btn(`Làm lại câu sai (${wrong.length})`,()=>{wrong.forEach(i=>delete b.ans[i]);save();practice(b,wrong)});wb.disabled=!wrong.length;
+    const fb=btn(`Câu đánh dấu (${flagged.length})`,()=>practice(b,flagged));fb.disabled=!flagged.length;
+    g.append(el("div",{className:"card"},el("h2",{textContent:b.name}),
+      el("div",{className:"muted",textContent:`${b.qs.length} câu · đã làm ${done} · đúng ${right}${done?` (${Math.round(right/done*100)}%)`:""}`+(b.last?` · ôn ${new Date(b.last).toLocaleDateString("vi-VN")}`:"")}),
+      el("div",{className:"row"},btn("Luyện",()=>practice(b,idx(b)),"pri"),btn("Trộn câu",()=>practice(b,shuffle(idx(b)))),wb,fb),
+      el("div",{className:"row"},btn("Xuất file bài",()=>download(safeName(b.name)+".txt",toText(b))),
+        btn("In đề",()=>printView(idx(b).map(i=>({b,i})),b.name))),
+      el("div",{className:"row"},
+        btn("Làm lại từ đầu",()=>{if(confirm("Xóa đáp án đã làm của bài này?")){b.ans={};save();home()}}),
+        btn("Đổi tên",()=>{const n=prompt("Tên bài",b.name);if(n&&n.trim()){b.name=n.trim();save();home()}}),
+        btn("Xóa bài",()=>{if(confirm(`Xóa bài "${b.name}"?`)){db.lessons=db.lessons.filter(x=>x!==b);save();home()}}))));
+  }
+  v.append(g);
+}
+
+/* ---- xuất file bài ---- */
+function toText(b){
+  const one=s=>String(s||"").replace(/\|/g,"/");
+  let s="";
+  b.qs.forEach((q,k)=>{s+=`Câu ${k+1}. ${q.stem}\n`;for(const L1 of L)if(q.options[L1])s+=`${L1}. ${q.options[L1]}\n`;s+="\n"});
+  s+="PHẦN 2: ĐÁP ÁN VÀ BIỆN LUẬN\n";
+  b.qs.forEach((q,k)=>{
+    s+=`Câu ${k+1} — Đáp án: ${q.answer}\n`;
+    if(q.reason)s+=`Chuỗi suy luận: ${q.reason}\n`;
+    if(q.table&&q.table.length)s+="\nBảng 3.1:\n| Phương án | Sẽ ĐÚNG nếu | Dữ kiện trong stem làm nó SAI | Mã bẫy |\n|---|---|---|---|\n"+q.table.map(r=>"| "+r.map(one).join(" | ")+" |").join("\n")+"\n";
+    if(q.noise)s+=`\nDữ kiện nhiễu: ${q.noise}\n`;
+    if(q.source)s+=`\nNguồn: ${q.source}\n`;
+    s+="\n";
+  });
+  return s;
+}
+
+/* ---- in đề ---- */
+function printView(items,title){
+  run=null;const v=view(),paper=el("div",{className:"card paper"});
+  const withKey=el("input",{type:"checkbox",checked:true}),withWhy=el("input",{type:"checkbox"});
+  const render=()=>{
+    paper.textContent="";
+    paper.append(el("h1",{textContent:title}),el("p",{className:"muted",textContent:`${items.length} câu · Họ tên: ................................................ · Điểm: ........`}));
+    items.forEach(({b,i},k)=>{const q=b.qs[i],d=el("div",{className:"pq"});
+      d.append(el("p",{className:"stem",textContent:`Câu ${k+1}. ${q.stem}`}));
+      for(const L1 of L)if(q.options[L1])d.append(el("div",{textContent:`${L1}. ${q.options[L1]}`}));
+      paper.append(d)});
+    if(withKey.checked){
+      const ans=el("div",{className:"pb"});ans.append(el("h2",{textContent:"Đáp án"}),
+        el("p",{textContent:items.map(({b,i},k)=>`${k+1}.${b.qs[i].answer}`).join("   ")}));
+      if(withWhy.checked)items.forEach(({b,i},k)=>{const q=b.qs[i];
+        ans.append(el("div",{className:"pq"},el("b",{textContent:`Câu ${k+1} — ${q.answer}`}),el("p",{className:"stem",textContent:q.reason||""})))});
+      paper.append(ans)}
+  };
+  withKey.onchange=withWhy.onchange=render;render();
+  v.append(el("div",{className:"card noprint"},el("h2",{textContent:"In đề"}),
+    el("label",{},withKey," Kèm đáp án ở trang cuối"),el("br"),el("label",{},withWhy," Kèm biện luận"),
+    el("div",{className:"row"},btn("In hoặc lưu PDF",()=>window.print(),"pri")),
+    el("p",{className:"muted",textContent:"Trong hộp thoại in, chọn máy in hoặc “Lưu dưới dạng PDF”."})),paper);
+}
+
+/* ---- tạo đề thi ---- */
+function examView(){
+  run=null;const v=view(),boxes=[];
+  const list=el("div");
+  for(const b of db.lessons){const c=el("input",{type:"checkbox"});boxes.push([c,b]);
+    list.append(el("div",{},el("label",{},c,` ${b.name} (${b.qs.length} câu)`)))}
+  const num=el("input",{type:"number",value:20,min:1,style:"width:90px"});
+  const src=el("select",{},...[["all","Tất cả câu"],["todo","Chỉ câu chưa làm"],["weak","Câu chưa làm và câu làm sai"]].map(([v,t])=>el("option",{value:v,textContent:t})));
+  const info=el("p",{className:"muted"});
+  const pool=()=>{const out=[];for(const[c,b]of boxes)if(c.checked)idx(b).forEach(i=>{const a=b.ans[i];
+    if(src.value==="all"||(src.value==="todo"&&!a)||(src.value==="weak"&&(!a||a!==b.qs[i].answer)))out.push({b,i})});return out};
+  const upd=()=>{info.textContent=`Có ${pool().length} câu phù hợp.`};
+  list.onchange=src.onchange=upd;upd();
+  const make=()=>{const p=pool();if(!p.length){alert("Chưa chọn bài hoặc không còn câu phù hợp.");return null}
+    return shuffle(p).slice(0,Math.max(1,+num.value||20))};
+  v.append(el("div",{className:"card"},el("h2",{textContent:"Tạo đề thi ngẫu nhiên"}),
+    el("div",{className:"row"},btn("Chọn tất cả",()=>{boxes.forEach(([c])=>c.checked=true);upd()}),btn("Bỏ chọn",()=>{boxes.forEach(([c])=>c.checked=false);upd()})),
+    el("p"),list,el("p"),
+    el("label",{},"Số câu: ",num),el("span",{textContent:"   "}),el("label",{},"Lấy từ: ",src),info,
+    el("div",{className:"row"},
+      btn("Làm trên máy",()=>{const it=make();if(it){run={items:it,pos:0,exam:true,ans:{},t0:Date.now()};draw()}},"pri"),
+      btn("In đề",()=>{const it=make();if(it)printView(it,"Đề thi ngẫu nhiên")})),
+    el("p",{className:"muted",textContent:"Khi làm trên máy, đáp án chỉ hiện sau khi nộp bài. Kết quả được ghi vào tiến trình từng bài."})));
+}
+
+/* ---- làm bài ---- */
+function practice(b,list){if(!list.length)return;b.last=Date.now();save();run={items:list.map(i=>({b,i})),pos:0,exam:false};draw()}
+const getA=p=>{const{b,i}=run.items[p];return run.exam?run.ans[p]:b.ans[i]};
+const shown=p=>run.exam?!!run.done:!!getA(p);
+function pick(k){const{b,i}=run.items[run.pos];if(!b.qs[i].options[k])return;
+  if(run.exam){if(run.done)return;run.ans[run.pos]=k}else{if(b.ans[i])return;b.ans[i]=k;save()}draw()}
+function go(d){const p=run.pos+d;if(p>=0&&p<run.items.length){run.pos=p;draw();scrollTo(0,0)}}
+function submit(){
+  const n=run.items.length,left=n-Object.keys(run.ans).length;
+  if(!confirm(left?`Còn ${left} câu chưa chọn. Nộp bài?`:"Nộp bài?"))return;
+  run.done=true;run.secs=Math.round((Date.now()-run.t0)/1000);
+  run.items.forEach(({b,i},p)=>{if(run.ans[p]){b.ans[i]=run.ans[p];b.last=Date.now()}});save();
+  run.pos=0;draw();scrollTo(0,0);
+}
+const fmt=s=>`${Math.floor(s/60)} phút ${s%60} giây`;
+function draw(){
+  const{items,pos}=run,{b,i}=items[pos],q=b.qs[i],a=getA(pos),rv=shown(pos),v=view();
+  const card=el("div",{className:"card"});
+  if(run.exam&&run.done){const r=items.filter((x,p)=>run.ans[p]===x.b.qs[x.i].answer).length;
+    card.append(el("div",{className:"warn",textContent:`Kết quả: đúng ${r}/${items.length} câu (${Math.round(r/items.length*100)}%) · thời gian ${fmt(run.secs)}. Bấm từng câu để xem biện luận.`}))}
+  card.append(el("div",{className:"muted",textContent:`${run.exam?"Đề thi":b.name} · Câu ${pos+1}/${items.length}`+(run.exam?` · bài: ${b.name}`:"")}),
+    el("p",{className:"stem",textContent:q.stem}));
+  for(const k of L){if(!q.options[k])continue;
+    const o=btn("",()=>pick(k),"opt");o.append(el("b",{textContent:k+"."}),el("span",{textContent:q.options[k]}));
+    if(rv){o.disabled=true;if(k===q.answer)o.classList.add("right");else if(k===a)o.classList.add("wrong")}
+    else if(a===k)o.classList.add("sel");
+    card.append(o)}
+  if(rv){
+    card.append(el("h2",{style:"margin-top:16px",textContent:!a?`Chưa chọn. Đáp án: ${q.answer}`:a===q.answer?"✓ Đúng":`✗ Sai. Đáp án: ${q.answer}`}));
+    if(q.note)card.append(el("div",{className:"warn",textContent:"⚠ Cần kiểm tra: "+q.note}));
+    if(q.reason)card.append(el("p",{className:"stem",textContent:q.reason}));
+    if(q.table&&q.table.length){
+      const t=el("table"),row=(c,tag)=>el("tr",{},...c.map(x=>el(tag,{textContent:x})));
+      t.append(row(["PA","Sẽ đúng nếu","Sai vì","Mã bẫy"],"th"),...q.table.map(r=>row(r,"td")));card.append(t)}
+    if(q.noise)card.append(el("p",{textContent:"Dữ kiện nhiễu: "+q.noise}));
+    if(q.source)card.append(el("p",{className:"muted",textContent:"Nguồn theo file: "+q.source}));
+  }
+  const prev=btn("← Trước",()=>go(-1));prev.disabled=!pos;
+  const next=btn("Tiếp →",()=>go(1),"pri");next.disabled=pos===items.length-1;
+  card.append(el("div",{className:"row"},prev,next,btn(b.flag[i]?"★ Bỏ đánh dấu":"☆ Đánh dấu",()=>{b.flag[i]?delete b.flag[i]:b.flag[i]=1;save();draw()})));
+  const map=el("div",{className:"map"});
+  items.forEach((x,p)=>{const m=btn(String(p+1),()=>{run.pos=p;draw()}),ap=getA(p);
+    if(ap)m.classList.add(shown(p)?(ap===x.b.qs[x.i].answer?"r":"w"):"s");
+    else if(shown(p))m.classList.add("w");
+    if(p===pos)m.classList.add("now");if(x.b.flag[x.i])m.textContent+="★";map.append(m)});
+  const side=el("div",{className:"card"},map);
+  if(run.exam&&!run.done){
+    side.append(el("p",{className:"muted",textContent:`Đã chọn ${Object.keys(run.ans).length}/${items.length}`}),
+      el("p",{className:"muted",id:"clk"}),btn("Nộp bài",submit,"pri"));
+  }else{const d=items.filter((x,p)=>getA(p)).length,r=items.filter((x,p)=>getA(p)===x.b.qs[x.i].answer).length;
+    side.append(el("p",{className:"muted",textContent:`Đúng ${r}/${d} câu đã làm`}))}
+  side.append(el("p",{className:"muted",textContent:"Phím: A–E chọn, ← → chuyển câu"}));
+  v.append(el("div",{className:"quiz"},card,side));tick();
+}
+function tick(){const c=$("clk");if(c&&run&&run.exam&&!run.done)c.textContent="Thời gian: "+fmt(Math.round((Date.now()-run.t0)/1000))}
+setInterval(tick,1000);
+document.addEventListener("keydown",e=>{
+  if(!run||e.ctrlKey||e.metaKey||e.altKey||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
+  if(e.key==="ArrowRight")go(1);else if(e.key==="ArrowLeft")go(-1);
+  else{const k=e.key.toUpperCase();if(k.length===1&&L.includes(k))pick(k)}
+});
+
+/* ---- nhập bài ---- */
+function importView(){
+  run=null;const v=view(),out=el("div");
+  const file=el("input",{type:"file",multiple:true,accept:".txt,.md,.json"});
+  const drop=el("div",{id:"drop"},el("p",{textContent:"Kéo file .txt, .md hoặc .json vào đây, hoặc chọn file"}),file);
+  const area=el("textarea",{placeholder:"Hoặc dán nội dung gồm đề và PHẦN 2: ĐÁP ÁN vào đây"});
+  const preview=(items)=>{out.textContent="";
+    for(const[defName,raw]of items){
+      let r;try{r=parse(raw)}catch(e){r={qs:[],errors:["File JSON sai cú pháp: "+e.message],name:""}}
+      const name=el("input",{type:"text",value:r.name||defName});
+      const save1=btn("Lưu bài này",()=>{
+        const n=name.value.trim()||"Bài chưa đặt tên",old=db.lessons.find(x=>x.name.toLowerCase()===n.toLowerCase());
+        const norm=s=>s.toLowerCase().normalize("NFC").replace(/\s+/g," ").trim();let msg;
+        if(old){const have=new Set(old.qs.map(q=>norm(q.stem)));let add=0,skip=0;
+          for(const q of r.qs){const k=norm(q.stem);if(have.has(k))skip++;else{have.add(k);old.qs.push(q);add++}}
+          msg=`Đã gộp vào bài "${old.name}": thêm ${add} câu mới, bỏ qua ${skip} câu trùng. Tiến trình cũ giữ nguyên.`}
+        else{db.lessons.push(lesson(n,r.qs));msg=`Đã lưu bài mới "${n}" với ${r.qs.length} câu.`}
+        save();save1.disabled=true;save1.textContent="Đã lưu";save1.after(el("span",{className:"muted",textContent:" "+msg}))},"pri");
+      save1.disabled=!!r.errors.length;
+      out.append(el("div",{className:"card"},el("h2",{textContent:`${defName}: đọc được ${r.qs.length} câu`}),
+        el("label",{textContent:"Tên bài"}),name,
+        ...r.errors.map(e=>el("div",{className:"bad",textContent:e})),el("div",{className:"row"},save1)));
+    }};
+  const read=async files=>preview(await Promise.all([...files].map(async f=>[f.name.replace(/\.\w+$/,""),await f.text()])));
+  file.onchange=()=>read(file.files);
+  drop.ondragover=e=>{e.preventDefault();drop.classList.add("over")};
+  drop.ondragleave=()=>drop.classList.remove("over");
+  drop.ondrop=e=>{e.preventDefault();drop.classList.remove("over");read(e.dataTransfer.files)};
+  v.append(el("div",{className:"card"},drop,el("p"),area,el("div",{className:"row"},btn("Kiểm tra nội dung đã dán",()=>preview([["Bài mới",area.value]])))),out);
+}
+
+/* ---- sao lưu ---- */
+$("bHome").onclick=home;$("bExam").onclick=examView;$("bImport").onclick=importView;
+$("bBackup").onclick=()=>download("saoluu_luyende_"+new Date().toISOString().slice(0,10)+".json",JSON.stringify(db),"application/json");
+$("fRestore").onchange=async e=>{const f=e.target.files[0];if(!f)return;
+  try{const d=JSON.parse(await f.text());
+    if(!Array.isArray(d.lessons)||!d.lessons.every(b=>b.name&&Array.isArray(b.qs)&&b.ans&&b.flag))throw 0;
+    if(confirm("Thay toàn bộ thư viện hiện tại bằng bản sao lưu?")){db=d;save();home()}
+  }catch(x){alert("Đây không phải file sao lưu hợp lệ.")}
+  e.target.value=""};
+home();
+</script></body></html>
